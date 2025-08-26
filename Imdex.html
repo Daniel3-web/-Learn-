@@ -1,0 +1,598 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTML Crash Course — With Live Examples</title>
+  <meta name="description" content="Everything you need to know about HTML: structure, text, links, images, lists, tables, forms, media, semantics, accessibility, SEO, and best practices. Includes live, runnable examples." />
+  <style>
+    :root{
+      --bg: #0b1020; 
+      --panel: #121a33; 
+      --subtle: #97a1c099; 
+      --text: #ecf2ff; 
+      --accent: #6ea8fe; 
+      --ok: #3ddc97; 
+      --bad: #ff6b6b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:linear-gradient(120deg,#0b1020,#09142a 30%,#0c1a35 60%,#0b1020);color:var(--text);font-family:var(--sans);}
+    a{color:var(--accent)}
+    .wrap{display:grid;grid-template-columns:260px 1fr;gap:24px;max-width:1200px;margin:0 auto;padding:24px}
+    nav{position:sticky;top:16px;height:calc(100dvh - 32px);overflow:auto;padding:16px;background:rgba(18,26,51,.6);backdrop-filter: blur(8px);border:1px solid #223060;border-radius:16px}
+    nav h2{margin:0 0 8px 0;font-size:16px;letter-spacing:.08em;color:#c7d3ff;text-transform:uppercase}
+    nav a{display:block;padding:8px 10px;border-radius:10px;text-decoration:none;color:#dbe4ff}
+    nav a:hover{background:#1b264a}header.hero{grid-column:1/-1;background:linear-gradient(180deg,#111a33,#0f1730);border:1px solid #223060;border-radius:20px;padding:24px 28px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hero h1{margin:0 0 8px;font-size:28px}
+.hero p{margin:0;color:#c9d3ff}
+
+section{background:rgba(18,26,51,.7);border:1px solid #223060;border-radius:18px;padding:20px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+section h3{margin-top:0}
+.badge{display:inline-block;padding:2px 8px;border:1px solid #2a3b6f;border-radius:9999px;font-size:12px;color:#a6b5ff;margin-left:6px}
+.callout{border-left:4px solid var(--accent);background:#0f1730;padding:10px 12px;border-radius:12px}
+
+.example{margin:16px 0;border:1px dashed #2a3b6f;border-radius:16px}
+.example header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px dashed #2a3b6f}
+.example header b{font-family:var(--mono);font-size:13px;color:#cbd7ff}
+.example .body{display:grid;grid-template-columns:1fr 1fr}
+.example textarea{width:100%;height:240px;background:#0b1226;color:#e9f0ff;border:none;border-right:1px dashed #2a3b6f;padding:12px;font-family:var(--mono);font-size:13px;resize:vertical;border-bottom-left-radius:16px}
+.example iframe{width:100%;height:240px;border:none;background:white;border-bottom-right-radius:16px}
+.actions{display:flex;gap:8px}
+.btn{border:1px solid #2a3b6f;background:#0f1730;color:#e5ecff;border-radius:10px;padding:6px 10px;font-size:13px;cursor:pointer}
+.btn:hover{background:#17234a}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+code, pre{font-family:var(--mono)}
+pre{background:#0b1226;padding:12px;border-radius:12px;overflow:auto;border:1px solid #233768}
+
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#14214a;color:#cfe0ff;font-size:12px;border:1px solid #203468}
+
+footer.page{grid-column:1/-1;text-align:center;color:#9fb2ff70;padding:20px 0}
+
+@media (max-width: 960px){
+  .wrap{grid-template-columns:1fr}
+  nav{position:relative;height:auto}
+  .example .body{grid-template-columns:1fr}
+  .example textarea, .example iframe{height:210px;border-right:none}
+}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>HTML Crash Course <span class="badge">with Live Examples</span></h1>
+      <p>Learn the core HTML you’ll actually use: structure, text, links, images, lists, tables, forms, media, semantics, accessibility, SEO, and best practices. Every section includes a runnable example — edit the code, click <em>Run</em>, and see the result instantly.</p>
+    </header><nav>
+  <h2>Chapters</h2>
+  <a href="#structure">1. Page Structure</a>
+  <a href="#text">2. Text & Headings</a>
+  <a href="#links">3. Links</a>
+  <a href="#images">4. Images & Figures</a>
+  <a href="#lists">5. Lists</a>
+  <a href="#semantics">6. Semantic Layout</a>
+  <a href="#tables">7. Tables</a>
+  <a href="#forms">8. Forms & Inputs</a>
+  <a href="#media">9. Audio & Video</a>
+  <a href="#embeds">10. Embeds & iframes</a>
+  <a href="#meta">11. Head & Meta</a>
+  <a href="#accessibility">12. Accessibility Basics</a>
+  <a href="#responsive-images">13. Responsive Images</a>
+  <a href="#resources">14. Connect CSS & JS</a>
+  <a href="#extras">15. Comments & Entities</a>
+  <a href="#best">16. Best Practices</a>
+</nav>
+
+<section id="structure">
+  <h3>1) HTML Page Structure <span class="pill">doctype · head · body</span></h3>
+  <p>Every HTML page starts with a <code>&lt;!DOCTYPE html&gt;</code> declaration, then an <code>&lt;html lang="..."&gt;</code> element that wraps the whole document. Inside it we have a <code>&lt;head&gt;</code> for metadata and a <code>&lt;body&gt;</code> for visible content.</p>
+  <div class="example" data-title="Basic boilerplate">
+    <header>
+      <b>Example: basic.html</b>
+      <div class="actions">
+        <button class="btn run">Run</button>
+        <button class="btn reset">Reset</button>
+        <button class="btn copy">Copy</button>
+      </div>
+    </header>
+    <div class="body">
+      <textarea>
+
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello HTML</title>
+</head>
+<body>
+  <h1>Hello, HTML! 🎉</h1>
+  <p>This is your first page. Resize me — the viewport meta makes it responsive.</p>
+</body>
+</html>
+          </textarea>
+          <iframe title="result"></iframe>
+        </div>
+      </div>
+      <div class="callout"><strong>Tip:</strong> Always set <code>lang</code> (e.g. <code>lang="en"</code>) for accessibility and SEO, and include <code>&lt;meta charset="utf-8"&gt;</code> so your page supports all common characters and emojis.</div>
+    </section><section id="text">
+  <h3>2) Text & Headings <span class="pill">h1–h6 · p · strong · em · code</span></h3>
+  <p>Use headings to outline your page (only one <code>&lt;h1&gt;</code> per page is best). Use <code>&lt;p&gt;</code> for paragraphs, <code>&lt;strong&gt;</code> for importance, and <code>&lt;em&gt;</code> for emphasis.</p>
+  <div class="example" data-title="Headings & text">
+    <header>
+      <b>Example: headings-text.html</b>
+      <div class="actions"><button class="btn run">Run</button><button class="btn reset">Reset</button><button class="btn copy">Copy</button></div>
+    </header>
+    <div class="body">
+      <textarea>
+
+<!DOCTYPE html><html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Text</title></head>
+<body>
+  <h1>Article Title</h1>
+  <h2>Section Heading</h2>
+  <p>This is a <strong>very important</strong> sentence with <em>emphasis</em>, a line break<br>and a horizontal rule below.</p>
+  <hr>
+  <p>Use <code>&lt;code&gt;</code> for inline code and <code>&lt;pre&gt;</code> for blocks:</p>
+  <pre><code>const hi = 'hello';
+console.log(hi);</code></pre>
+  <blockquote>
+    “Blockquotes are for quoted text. Add <cite>— Source</cite>.”
+  </blockquote>
+  <p>Subscripts H<sub>2</sub>O and superscripts 2<sup>nd</sup>.</p>
+</body></html>
+          </textarea>
+          <iframe title="result"></iframe>
+        </div>
+      </div>
+    </section><section id="links">
+  <h3>3) Links <span class="pill">a · href · target</span></h3>
+  <p>Links use <code>&lt;a&gt;</code>. To open in a new tab, add <code>target="_blank"</code> and <code>rel="noopener"</code> for security.</p>
+  <div class="example" data-title="Links">
+    <header>
+      <b>Example: links.html</b>
+      <div class="actions"><button class="btn run">Run</button><button class="btn reset">Reset</button><button class="btn copy">Copy</button></div>
+    </header>
+    <div class="body">
+      <textarea>
+
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Links</title></head>
+<body>
+  <p><a href="#about">Jump to About (same page)</a></p>
+  <p><a href="https://developer.mozilla.org/" target="_blank" rel="noopener">Visit MDN in new tab</a></p>
+  <p><a href="mailto:hello@example.com">Email us</a></p>
+  <h2 id="about">About Section</h2>
+  <p>We jumped here using an in-page anchor via <code>id</code>.</p>
+</body></html>
+          </textarea>
+          <iframe title="result"></iframe>
+        </div>
+      </div>
+    </section><section id="images">
+  <h3>4) Images & Figures <span class="pill">img · alt · figure</span></h3>
+  <p>Always include meaningful <code>alt</code> text for images (for screen readers and when the image can’t load). Wrap related images with captions in <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code>.</p>
+  <div class="example" data-title="Images & figures">
+    <header>
+      <b>Example: images.html</b>
+      <div class="actions"><button class="btn run">Run</button><button class="btn reset">Reset</button><button class="btn copy">Copy</button></div>
+    </header>
+    <div class="body">
+      <textarea>
+
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Images</title></head>
+<body>
+  <h2>Plain image</h2>
+  <img src="https://via.placeholder.com/320x180.png?text=Sample+Image" alt="Grey placeholder with text 'Sample Image'" loading="lazy">  <h2>Figure with caption</h2>
+  <figure>
+    <img src="https://via.placeholder.com/400x225.png?text=Beautiful+View" alt="Illustrative scenic view placeholder">
+    <figcaption>A descriptive caption under the image.</figcaption>
+  </figure>
+</body></html>
+          </textarea>
+          <iframe title="result"></iframe>
+        </div>
+      </div>
+    </section><section id="lists">
+  <h3>5) Lists <span class="pill">ul · ol · dl</span></h3>
+  <p>Unordered lists (<code>&lt;ul&gt;</code>) show bullet points; ordered lists (<code>&lt;ol&gt;</code>) are numbered; description lists (<code>&lt;dl&gt;</code>) pair terms and descriptions.</p>
+  <div class="example" data-title="Lists">
+    <header>
+      <b>Example: lists.html</b>
+      <div class="actions"><button class="btn run">Run</button><button class="btn reset">Reset</button><button class="btn copy">Copy</button></div>
+    </header>
+    <div class="body">
+      <textarea>
+
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lists</title></head>
+<body>
+  <h2>Shopping (unordered)</h2>
+  <ul>
+    <li>Rice</li>
+    <li>Beans</li>
+    <li>Plantain</li>
+  </ul>
+  <h2>Steps (ordered)</h2>
+  <ol>
+    <li>Boil water</li>
+    <li>Add pasta</li>
+    <li>Drain and serve</li>
+  </ol>
+  <h2>Glossary (description)</h2>
+  <dl>
+    <dt>HTML</dt><dd>Structure of the web</dd>
+    <dt>CSS</dt><dd>Visual style</dd>
+    <dt>JavaScript</dt><dd>Interactivity</dd>
+  </dl>
+</body></html>
+          </textarea>
+          <iframe title="result"></iframe>
+        </div>
+      </div>
+    </section><section id="semantics">
+  <h3>6) Semantic Layout <span class="pill">header · nav · main · section · article · aside · footer</span></h3>
+  <p>Semantic tags describe meaning and improve accessibility and SEO. Screen readers and search engines understand your page better.</p>
+  <div class="example" data-title="Semantic layout">
+    <header>
+      <b>Example: semantics.html</b>
+      <div class="actions"><button class="btn run">Run</button><button class="btn reset">Reset</button><button class="btn copy">Copy</button></div>
+    </header>
+    <div class="body">
+      <textarea>
+
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Semantics</title>
+<style>
+  body{font-family:system-ui;margin:0}
+  header, nav, main, aside, footer{padding:10px}
+  header{background:#0ea5e9;color:white}
+  nav{background:#e0f2fe}
+  .layout{display:grid;grid-template-columns:1fr 250px;gap:10px}
+  main{background:#f1f5f9}
+  aside{background:#fff7ed}
+  footer{background:#e2e8f0}
+</style>
+</head>
+<body>
+  <header><h1>My Blog</h1></header>
+  <nav>Home · Articles · About</nav>
+  <div class="layout">
+    <main>
+      <article>
+        <h2>Post title</h2>
+        <section>
+          <h3>Intro</h3>
+          <p>Using semantic elements makes layout meaningful.</p>
+        </section>
+      </article>
+    </main>
+    <aside>Sidebar widgets</aside>
+  </div>
+  <footer>© 2025 My Blog</footer>
+</body></html>
+          </textarea>
+          <iframe title="result"></iframe>
+        </div>
+      </div>
+    </section><section id="tables">
+  <h3>7) Tables <span class="pill">table · thead · tbody · tfoot · scope</span></h3>
+  <p>Tables are for <em>tabular data</em> (not layout). Use <code>&lt;th scope="col|row"&gt;</code> for accessible headers, and add a <code>&lt;caption&gt;</code>.</p>
+  <div class="example" data-title="Tables">
+    <header>
+      <b>Example: table.html</b>
+      <div class="actions"><button class="btn run">Run</button><button class="btn reset">Reset</button><button class="btn copy">Copy</button></div>
+    </header>
+    <div class="body">
+      <textarea>
+
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Table</title>
+<style>
+  table{border-collapse:collapse;width:100%}
+  th, td{border:1px solid #ddd;padding:6px}
+  thead{background:#f3f4f6}
+  caption{caption-side:top;font-weight:bold;margin-bottom:6px}
+</style>
+</head>
+<body>
+  <table>
+    <caption>Student Scores</caption>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Math</th>
+        <th scope="col">English</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Ada</th><td>85</td><td>92</td></tr>
+      <tr><th scope="row">Tunde</th><td>78</td><td>88</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><th scope="row">Average</th><td>81.5</td><td>90</td></tr>
+    </tfoot>
+  </table>
+</body></html>
+          </textarea>
+          <iframe title="result"></iframe>
+        </div>
+      </div>
+    </section><section id="forms">
+  <h3>8) Forms & Inputs <span class="pill">label · input types · select · textarea · required</span></h3>
+  <p>Use <code>&lt;label for="id"&gt;</code> to connect labels to inputs. HTML offers many input types that provide built-in validation.</p>
+  <div class="example" data-title="Forms">
+    <header>
+      <b>Example: form.html</b>
+      <div class="actions"><button class="btn run">Run</button><button class="btn reset">Reset</button><button class="btn copy">Copy</button></div>
+    </header>
+    <div class="body">
+      <textarea>
+
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Form</title>
+<style>
+  body{font-family:system-ui;}
+  .row{margin-bottom:8px}
+  label{display:block;margin-bottom:4px}
+  input, select, textarea{width:100%;padding:8px}
+</style></head>
+<body>
+  <form>
+    <div class="row">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" placeholder="Jane Doe" required>
+    </div>
+    <div class="row">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="name@example.com" required>
+    </div>
+    <div class="row">
+      <label>Subscription</label>
+      <label><input type="radio" name="plan" value="free" checked> Free</label>
+      <label><input type="radio" name="plan" value="pro"> Pro</label>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" name="agree" required> I agree to the terms</label>
+    </div>
+    <div class="row">
+      <label for="country">Country</label>
+      <select id="country" name="country">
+        <option>Nigeria</option>
+        <option>Ghana</option>
+        <option>Kenya</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="bio">Bio</label>
+      <textarea id="bio" name="bio" rows="3" placeholder="Tell us about you..."></textarea>
+    </div>
+    <button type="submit">Submit</button>
+  </form>
+</body></html>
+          </textarea>
+          <iframe title="result"></iframe>
+        </div>
+      </div>
+      <p class="callout"><strong>Validation:</strong> Inputs like <code>type="email"</code>, <code>required</code>, <code>min</code>/<code>max</code>, and <code>pattern</code> provide built‑in checks before form submission.</p>
+    </section><section id="media">
+  <h3>9) Audio & Video <span class="pill">audio · video · source · controls</span></h3>
+  <p>Use <code>controls</code> to show play/pause UI. Provide multiple <code>&lt;source&gt;</code> formats if needed, and always add fallback text.</p>
+  <div class="example" data-title="Media">
+    <header>
+      <b>Example: media.html</b>
+      <div class="actions"><button class="btn run">Run</button><button class="btn reset">Reset</button><button class="btn copy">Copy</button></div>
+    </header>
+    <div class="body">
+      <textarea>
+
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Media</title></head>
+<body>
+  <h2>Audio</h2>
+  <audio controls>
+    <source src="" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+  <h2>Video</h2>
+  <video controls width="360">
+    <source src="" type="video/mp4">
+    Your browser does not support the video element.
+  </video>
+  <p>(Add a valid audio/video URL to the <code>src</code> to play media.)</p>
+</body></html>
+          </textarea>
+          <iframe title="result"></iframe>
+        </div>
+      </div>
+    </section><section id="embeds">
+  <h3>10) Embeds & iframes <span class="pill">iframe · embed</span></h3>
+  <p>Use iframes to embed other pages and widgets (maps, videos, etc.). Be mindful of privacy and performance.</p>
+  <div class="example" data-title="Iframe">
+    <header>
+      <b>Example: iframe.html</b>
+      <div class="actions"><button class="btn run">Run</button><button class="btn reset">Reset</button><button class="btn copy">Copy</button></div>
+    </header>
+    <div class="body">
+      <textarea>
+
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Iframe</title></head>
+<body>
+  <h2>Embedded page</h2>
+  <iframe srcdoc="<h3 style='font-family:system-ui'>Hi from inside an iframe</h3><p>This content is isolated.</p>" width="100%" height="160" style="border:1px solid #ddd"></iframe>
+</body></html>
+          </textarea>
+          <iframe title="result"></iframe>
+        </div>
+      </div>
+    </section><section id="meta">
+  <h3>11) Head & Meta <span class="pill">title · meta · favicon</span></h3>
+  <p>The <code>&lt;head&gt;</code> contains the page title, metadata, icons, and links to CSS/JS. Search engines use the title and description in results.</p>
+  <div class="example" data-title="Meta">
+    <header>
+      <b>Example: head-meta.html</b>
+      <div class="actions"><button class="btn run">Run</button><button class="btn reset">Reset</button><button class="btn copy">Copy</button></div>
+    </header>
+    <div class="body">
+      <textarea>
+
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Awesome Page</title>
+  <meta name="description" content="Short summary for search engines and social previews.">
+  <link rel="icon" href="data:image/svg+xml,\
+  %3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%236ea8fe'/%3E%3Ctext x='50' y='62' font-size='56' text-anchor='middle' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <h1>Meta & Favicon</h1>
+  <p>This page sets a title, description, and an inline SVG favicon.</p>
+</body>
+</html>
+          </textarea>
+          <iframe title="result"></iframe>
+        </div>
+      </div>
+    </section><section id="accessibility">
+  <h3>12) Accessibility Basics <span class="pill">alt · label · role · aria</span></h3>
+  <p>Make content usable for everyone. Provide alt text for images, associate labels with inputs, and use roles/ARIA only when needed.</p>
+  <div class="example" data-title="Accessibility">
+    <header>
+      <b>Example: a11y.html</b>
+      <div class="actions"><button class="btn run">Run</button><button class="btn reset">Reset</button><button class="btn copy">Copy</button></div>
+    </header>
+    <div class="body">
+      <textarea>
+
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A11y</title>
+<style>
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style></head>
+<body>
+  <img src="https://via.placeholder.com/120x80.png" alt="Company logo">
+  <form>
+    <label for="q">Search</label>
+    <input id="q" name="q" type="search" placeholder="Search products">
+    <button type="submit"><span class="sr-only">Submit search</span>🔎</button>
+  </form>
+  <nav aria-label="Main navigation">Home · Products · Cart</nav>
+</body></html>
+          </textarea>
+          <iframe title="result"></iframe>
+        </div>
+      </div>
+    </section><section id="responsive-images">
+  <h3>13) Responsive Images <span class="pill">srcset · sizes</span></h3>
+  <p>Serve the right image size for different screens with <code>srcset</code> and <code>sizes</code>.</p>
+  <div class="example" data-title="Responsive images">
+    <header>
+      <b>Example: responsive-img.html</b>
+      <div class="actions"><button class="btn run">Run</button><button class="btn reset">Reset</button><button class="btn copy">Copy</button></div>
+    </header>
+    <div class="body">
+      <textarea>
+
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Responsive Image</title>
+<style>img{max-width:100%;height:auto}</style></head>
+<body>
+  <img 
+    src="https://via.placeholder.com/800x450.png?text=800w"
+    srcset="https://via.placeholder.com/400x225.png?text=400w 400w, https://via.placeholder.com/800x450.png?text=800w 800w, https://via.placeholder.com/1200x675.png?text=1200w 1200w"
+    sizes="(max-width: 600px) 100vw, 600px"
+    alt="Responsive placeholder image">
+  <p>Resize the preview to see different sources load.</p>
+</body></html>
+          </textarea>
+          <iframe title="result"></iframe>
+        </div>
+      </div>
+    </section><section id="resources">
+  <h3>14) Connecting CSS & JS <span class="pill">link · script</span></h3>
+  <p>Use <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> in the head to include CSS. Use <code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code> (or put scripts at the end of <code>&lt;body&gt;</code>) to include JavaScript. The <code>script</code> tag “connects” your HTML and JS.</p>
+  <div class="example" data-title="CSS & JS">
+    <header>
+      <b>Example: link-script.html</b>
+      <div class="actions"><button class="btn run">Run</button><button class="btn reset">Reset</button><button class="btn copy">Copy</button></div>
+    </header>
+    <div class="body">
+      <textarea>
+
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect CSS & JS</title>
+  <style>h1{color:purple}</style>
+  <script>
+    // This inline script runs after HTML is parsed
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('btn');
+      btn.addEventListener('click', () => alert('JavaScript connected!'));
+    });
+  </script>
+</head>
+<body>
+  <h1>Styling from CSS, action from JS</h1>
+  <button id="btn">Click me</button>
+</body>
+</html>
+          </textarea>
+          <iframe title="result"></iframe>
+        </div>
+      </div>
+    </section><section id="extras">
+  <h3>15) Comments & Entities <span class="pill">&lt;!-- ... --&gt; · &amp;nbsp; · &amp;lt;</span></h3>
+  <p>Comments don’t render, but they remain in the HTML source. Character entities let you display reserved characters.</p>
+  <div class="example" data-title="Comments & entities">
+    <header>
+      <b>Example: comments-entities.html</b>
+      <div class="actions"><button class="btn run">Run</button><button class="btn reset">Reset</button><button class="btn copy">Copy</button></div>
+    </header>
+    <div class="body">
+      <textarea>
+
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Comments & Entities</title></head>
+<body>
+  <!-- This is a comment; it won’t display on the page -->
+  <p>Use &amp;lt; and &amp;gt; to show angle brackets: &lt;div&gt;Hello&lt;/div&gt;</p>
+  <p>Non‑breaking space: A&amp;nbsp;&amp;nbsp;B</p>
+  <p>Copyright: &amp;copy; 2025</p>
+</body></html>
+          </textarea>
+          <iframe title="result"></iframe>
+        </div>
+      </div>
+    </section><section id="best">
+  <h3>16) Best Practices <span class="pill">clean · accessible · performant</span></h3>
+  <ul>
+    <li>One clear <strong>&lt;h1&gt;</strong> per page; headings in order (h2, h3…).</li>
+    <li>Always provide <strong>alt</strong> text for meaningful images.</li>
+    <li>Use <strong>semantic</strong> elements for structure (header/nav/main/section/article/footer).</li>
+    <li>Add <strong>meta charset</strong>, <strong>viewport</strong>, and a good <strong>title</strong> & description.</li>
+    <li>Keep HTML for structure only; use CSS for styling and JS for behavior.</li>
+    <li>Prefer <strong>buttons</strong> for actions and <strong>links</strong> for navigation.</li>
+    <li>Minimize unnecessary <code>div</code>s (“div soup”); keep markup clean.</li>
+    <li>Validate your HTML with the W3C validator to catch mistakes.</li>
+  </ul>
+</section>
+
+<footer class="page">Built for you — edit any example and hit <strong>Run</strong> to see changes live.</footer>
+
+  </div>  <script>
+    // Wire up every example block
+    const examples = document.querySelectorAll('.example');
+    examples.forEach(ex => {
+      const textarea = ex.querySelector('textarea');
+      const frame = ex.querySelector('iframe');
+      const runBtn = ex.querySelector('.run');
+      const resetBtn = ex.querySelector('.reset');
+      const copyBtn = ex.querySelector('.copy');
+      ex.dataset.initial = textarea.value;
+      const run = () => { const doc = frame.contentDocument; doc.open(); doc.write(textarea.value); doc.close(); };
+      run();
+      runBtn.addEventListener('click', run);
+      resetBtn.addEventListener('click', () => { textarea.value = ex.dataset.initial; run(); });
+      copyBtn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(textarea.value); copyBtn.textContent = 'Copied!'; setTimeout(()=>copyBtn.textContent='Copy',1200); }
+        catch(e){ copyBtn.textContent = 'Copy failed'; setTimeout(()=>copyBtn.textContent='Copy',1200); }
+      });
+    });
+  </script></body>
+</html>
